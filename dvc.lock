@@ -1,0 +1,85 @@
+schema: '2.0'
+stages:
+  download_data:
+    cmd: python src/1_download_data.py
+    deps:
+    - path: src/1_download_data.py
+      hash: md5
+      md5: fc57003a6b9c1709c6d4286eb8f0a1c1
+      size: 469
+    outs:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 500a0acbd112b7c512929eac892f9864
+      size: 4009
+  eda:
+    cmd: python src/2_eda.py
+    deps:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 500a0acbd112b7c512929eac892f9864
+      size: 4009
+    - path: src/2_eda.py
+      hash: md5
+      md5: 39cef68418ec3c4e09a07cd2b52a74da
+      size: 426
+  preprocess:
+    cmd: python src/3_preprocess.py
+    deps:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 500a0acbd112b7c512929eac892f9864
+      size: 4009
+    - path: src/3_preprocess.py
+      hash: md5
+      md5: 0b70157cd5c208c8220156e2c10bb820
+      size: 1033
+    outs:
+    - path: data/processed/iris_processed.csv
+      hash: md5
+      md5: 497997888a510224cfa8e1f7316a2635
+      size: 4338
+  train_model:
+    cmd: python src/4_train_model.py
+    deps:
+    - path: data/processed/iris_processed.csv
+      hash: md5
+      md5: f04d42153d23ad62d24606d42643d3c4
+      size: 4316
+    - path: src/4_train_model.py
+      hash: md5
+      md5: f0a641be897b7723ea186b2f5b4ff8a2
+      size: 2062
+    outs:
+    - path: models/
+      hash: md5
+      md5: a0da7600d1c58c6ff88c4eef627c3b68.dir
+      size: 169580
+      nfiles: 5
+  preprocess2:
+    cmd: python src/3_preprocess.py
+    deps:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 500a0acbd112b7c512929eac892f9864
+      size: 4009
+    - path: src/3_preprocess.py
+      hash: md5
+      md5: 615ef0f5b6512b504d810b7b50868a10
+      size: 641
+    outs:
+    - path: data/processed/iris_processed.csv
+      hash: md5
+      md5: f04d42153d23ad62d24606d42643d3c4
+      size: 4316
+  preprocess1:
+    cmd: python src/2_preprocess.py
+    deps:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 500a0acbd112b7c512929eac892f9864
+      size: 4009
+    - path: src/2_preprocess.py
+      hash: md5
+      md5: 39cef68418ec3c4e09a07cd2b52a74da
+      size: 426

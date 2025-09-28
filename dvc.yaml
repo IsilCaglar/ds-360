@@ -1,0 +1,29 @@
+stages:
+  download_data:
+    cmd: python src/1_download_data.py
+    deps:
+      - src/1_download_data.py
+    outs:
+      - data/raw/iris.csv
+
+  preprocess1:
+    cmd: python src/2_preprocess.py
+    deps:
+      - src/2_preprocess.py
+      - data/raw/iris.csv
+
+  preprocess2:
+    cmd: python src/3_preprocess.py
+    deps:
+      - src/3_preprocess.py
+      - data/raw/iris.csv
+    outs:
+      - data/processed/iris_processed.csv
+
+  train_model:
+    cmd: python src/4_train_model.py  
+    deps:
+      - src/4_train_model.py
+      - data/processed/iris_processed.csv
+    outs:
+      - models/
